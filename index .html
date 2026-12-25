@@ -93,3 +93,156 @@ document.getElementById('exportOrders').onclick=()=>{let rows=[['Order','Date','
 document.getElementById('shipping').value=settings.shipping;document.getElementById('whatsapp').value=settings.whatsapp;renderStore();renderCart();
 </script>
 </body></html>
+HTML
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CLO WEAR | Official Store</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#0b0b0b;color:white;font-family:Arial,sans-serif}
+header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #292929;position:sticky;top:0;background:#0b0b0b;z-index:5}
+.logo{font-size:27px;font-weight:900;letter-spacing:3px}
+nav a{color:white;text-decoration:none;margin-left:20px;font-size:14px}
+.hero{min-height:520px;padding:100px 8%;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(90deg,#000 10%,#0008),url('https://images.unsplash.com/photo-1483985988355-763728e1935b?w=1400') center/cover}
+.hero small{letter-spacing:5px;color:#aaa}
+.hero h1{font-size:clamp(45px,9vw,90px);line-height:1;margin:20px 0}
+.hero p{color:#ccc;margin-bottom:30px}
+.btn{background:white;color:black;padding:15px 30px;text-decoration:none;font-weight:bold;width:max-content;border:0;cursor:pointer}
+section{padding:65px 7%}
+.heading{text-align:center;margin-bottom:35px}
+.heading h2{font-size:32px;letter-spacing:3px}
+.heading p{color:#999;margin-top:10px}
+.filters{text-align:center;margin-bottom:30px}
+.filters button{background:none;color:white;border:1px solid #444;padding:10px 18px;margin:5px;cursor:pointer}
+.filters button.active,.filters button:hover{background:white;color:black}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.product{background:#171717;padding-bottom:20px}
+.product img{width:100%;height:320px;object-fit:cover;display:block}
+.product-info{padding:17px}
+.product h3{font-size:17px;margin-bottom:9px}
+.price{color:#ccc;margin-bottom:15px}
+.product button{width:100%;padding:12px;background:white;color:black;border:0;font-weight:bold;cursor:pointer}
+.product button:hover{background:#bbb}
+.about{background:#151515;text-align:center}
+.about p{max-width:650px;margin:20px auto;color:#aaa;line-height:1.8}
+.cart{background:#171717;padding:25px;margin-top:20px}
+.cart h3{margin-bottom:15px}
+.cart-item{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #333}
+.cart button{cursor:pointer}
+footer{text-align:center;padding:35px;color:#888;border-top:1px solid #333}
+@media(max-width:700px){
+nav a{margin-left:8px;font-size:12px}
+.products{grid-template-columns:repeat(2,1fr);gap:12px}
+.product img{height:230px}
+.hero{min-height:430px}
+section{padding:45px 5%}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">CLO WEAR.</div>
+<nav>
+<a href="#home">HOME</a>
+<a href="#shop">SHOP</a>
+<a href="#about">ABOUT</a>
+<a href="#cart">CART 🛒 <span id="count">0</span></a>
+</nav>
+</header>
+
+<div class="hero" id="home">
+<small>NEW COLLECTION 2026</small>
+<h1>WEAR YOUR<br>IDENTITY.</h1>
+<p>Modern fashion. Timeless style. Be different.</p>
+<a class="btn" href="#shop">SHOP NOW →</a>
+</div>
+
+<section id="shop">
+<div class="heading">
+<h2>OUR COLLECTION</h2>
+<p>Discover your next favorite outfit.</p>
+</div>
+
+<div class="filters">
+<button class="active" onclick="filter('all',this)">ALL</button>
+<button onclick="filter('tshirt',this)">T-SHIRTS</button>
+<button onclick="filter('hoodie',this)">HOODIES</button>
+<button onclick="filter('pants',this)">PANTS</button>
+</div>
+
+<div class="products" id="products"></div>
+
+<div class="cart" id="cart">
+<h3>YOUR SHOPPING CART</h3>
+<div id="cartItems">Your cart is empty.</div>
+<h3 style="margin-top:20px">Total: <span id="total">0</span> EGP</h3>
+</div>
+</section>
+
+<section class="about" id="about">
+<div class="heading"><h2>ABOUT CLO WEAR</h2></div>
+<p>CLO WEAR is more than fashion. It's a lifestyle. Designed for people who express themselves through what they wear. Discover your style. Make your statement.</p>
+</section>
+
+<footer>
+<div class="logo">CLO WEAR.</div>
+<p style="margin-top:15px">© 2026 CLO WEAR. ALL RIGHTS RESERVED.</p>
+<p style="margin-top:10px">WEAR YOUR IDENTITY.</p>
+</footer>
+
+<script>
+const products=[
+{name:"Essential Black T-Shirt",price:350,type:"tshirt",img:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600"},
+{name:"Classic White T-Shirt",price:300,type:"tshirt",img:"https://images.unsplash.com/photo-1503341504253-dff4815485f1?w=600"},
+{name:"Streetwear Hoodie",price:750,type:"hoodie",img:"https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=600"},
+{name:"Premium Hoodie",price:850,type:"hoodie",img:"https://images.unsplash.com/photo-1578681994506-b8f463449011?w=600"},
+{name:"Urban Pants",price:600,type:"pants",img:"https://images.unsplash.com/photo-1517438476312-10d79c077509?w=600"},
+{name:"Casual Pants",price:550,type:"pants",img:"https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=600"}
+];
+
+let cart=[];
+
+function showProducts(list){
+document.getElementById('products').innerHTML=list.map(p=>`
+<div class="product">
+<img src="${p.img}" alt="${p.name}">
+<div class="product-info">
+<h3>${p.name}</h3>
+<div class="price">${p.price} EGP</div>
+<button onclick="add('${p.name}')">ADD TO CART +</button>
+</div></div>`).join('');
+}
+
+function filter(type,button){
+document.querySelectorAll('.filters button').forEach(b=>b.classList.remove('active'));
+button.classList.add('active');
+showProducts(type==='all'?products:products.filter(p=>p.type===type));
+}
+
+function add(name){
+cart.push(products.find(p=>p.name===name));
+updateCart();
+}
+
+function removeItem(i){
+cart.splice(i,1);
+updateCart();
+}
+
+function updateCart(){
+document.getElementById('count').textContent=cart.length;
+document.getElementById('cartItems').innerHTML=cart.length?
+cart.map((p,i)=>`<div class="cart-item"><span>${p.name} - ${p.price} EGP</span><button onclick="removeItem(${i})">REMOVE</button></div>`).join('')
+:'Your cart is empty.';
+document.getElementById('total').textContent=cart.reduce((s,p)=>s+p.price,0);
+}
+
+showProducts(products);
+</script>
+</body>
+</html>
